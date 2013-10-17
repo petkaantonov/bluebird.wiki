@@ -14,12 +14,15 @@ function readDir(dirName) {
         var path = Path.join(dirName, fileName);
         //The stat result will not contain the path info
         //so we need to propagate it manually
-        return Promise.join(path, fs.statAsync(path));
-    }).map(function (pathAndStat) {
-        if (pathAndStat[1].isDirectory()) {
-            return readDir(pathAndStat[0]);
+        return Promise.props({
+            path: path,
+            stat: fs.statAsync(path)
+        });
+    }).map(function (file) {
+        if (file.stat.isDirectory()) {
+            return readDir(file.path);
         }
-        return pathAndStat[0];
+        return file.path;
     }).reduce(function (a, b) {
         return a.concat(b);
     }, []);
