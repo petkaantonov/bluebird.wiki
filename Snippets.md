@@ -54,7 +54,7 @@ The example will print:
 
 There is some redundancy in that 2 function objects are created over and over and are not being used for their identities. We could hoist them out. The optimized code will look like:
 
-```js`
+```js
 function flatten(a, b) {
     return a.concat(b);
 }
