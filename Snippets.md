@@ -10,8 +10,8 @@ var fs = Promise.promisifyAll(require("fs"));
 var Path = require("path");
 
 function readDir(dirName) {
-    return fs.readdirAsync(dirName).map(function (item) {
-        var path = Path.join(dirName, item);
+    return fs.readdirAsync(dirName).map(function (fileName) {
+        var path = Path.join(dirName, fileName);
         //The stat result will not contain the path info
         //so we need to propagate it manually
         return Promise.join(path, fs.statAsync(path));
