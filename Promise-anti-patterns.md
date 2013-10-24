@@ -1,5 +1,9 @@
 This page will contain common promise anti-patterns that are exercised in the wild.
 
+
+- [The deferred anti-pattern](#the-deferred-anti-pattern)
+- [The `.then(success, fail)` anti-pattern](#the-thensuccess-fail-anti-pattern)
+
 ##The Deferred anti-pattern
 
 This is the most common anti-pattern. It is easy to fall into this when you don't really understand promises and think of them as glorified event emitters or callback utility. Let's recap: promises are about making asynchronous code retain most of the lost properties of synchronous code such as flat indentation and one exception channel.
@@ -115,3 +119,46 @@ function delay(ms) {
 ```
 
 Such wrappers should be rare, if they're common for the reason that the promise library cannot generically promisify them, you should file an issue.
+
+##The `.then(success, fail)` anti-pattern
+
+Almost a sure sign of using promises as glorified callbacks. Instead of `doThat(function(err, success))` you do `doThat().then(err, success)` and rationalize to yourself that at least the code is "less coupled" or something.
+
+The `.then` signature is mostly about interop, there is almost never a reason to use `.then(success, fail)` in application code. It is even awkward to express it in the sync parallel:
+
+```js
+var t0;
+try {
+    t0 = doThat();
+}
+catch(e) {
+    
+}
+//deal with t0 here and waste the try-catch
+var stuff = JSON.parse(t0);
+```
+
+It is more likely that you would write this instead in the sync world:
+
+```js
+try {
+    var stuff = JSON.parse(doThat());
+}
+catch(e) {
+    
+}
+```
+
+So please write the same when using promises too:
+
+```js
+doThat()
+.then(function(v) {
+    return JSON.parse(v);
+})
+.catch(function(e) {
+    
+});
+```
+
+`.catch` is specified for built-in Javascript promises and is "sugar" for `.then(null, function(){})`. Since the way errors work in promises is almost the entire point (and the only thing jQuery never got right, even if it used `.pipe` as a `.then`), I really hope the implementation you are using provides this method for readability.
