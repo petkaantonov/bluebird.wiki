@@ -174,33 +174,21 @@ else {
 
 There are numerous ways to use `arguments` in a way that causes the function to be unoptimizable. One must be extremely careful when using `arguments`.
 
-1. Reassigning a defined parameter while also mentioning `arguments` in the body. Minimal example to reproduce:
+1. Reassigning a defined parameter while also mentioning `arguments` in the body. Typical example:
 
 ```js
-function reAssignParam(a) {
-    arguments;
-    a = a || 3;
-}
-```
-
-Perhaps a more realistic example:
-
-```js
-function defaultArgsReassign(a) {
-     a = a || 3;
-     if(arguments.length > 2) var c = 4;
+function defaultArgsReassign(a, b) {
+     if (arguments.length < 2) b = 5;
 }
 ```
 
 **Workaround** is to save the parameter to a new variable:
 
-
 ```js
-function reAssignParam(a) {
-    arguments;
-    var b = a;
-    //b can safely be reassigned
-    b = b || 3;
+function reAssignParam(a, b_) {
+    var b = b_;
+    //unlike b_, b can safely be reassigned
+    if (arguments.length < 2) b = 5;
 }
 ```
 2. Leaking arguments:
