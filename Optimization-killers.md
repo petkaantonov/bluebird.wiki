@@ -179,7 +179,7 @@ There are numerous ways to use `arguments` in a way that causes the function to 
 ```js
 function reAssignParam(a) {
     arguments;
-    a = 3;
+    a = a || 3;
 }
 ```
 
