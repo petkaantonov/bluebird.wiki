@@ -183,6 +183,15 @@ function reAssignParam(a) {
 }
 ```
 
+Perhaps a more realistic example:
+
+```js
+function defaultArgsReassign(a) {
+     a = a || 3;
+     if(arguments.length > 2) var c = 4;
+}
+```
+
 **Workaround** is to save the parameter to a new variable:
 
 
@@ -194,7 +203,6 @@ function reAssignParam(a) {
     b = 3;
 }
 ```
-
 2. Leaking arguments:
 
 ```js
