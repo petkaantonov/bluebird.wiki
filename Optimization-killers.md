@@ -200,7 +200,7 @@ function reAssignParam(a) {
     arguments;
     var b = a;
     //b can safely be reassigned
-    b = 3;
+    b = b || 3;
 }
 ```
 2. Leaking arguments:
