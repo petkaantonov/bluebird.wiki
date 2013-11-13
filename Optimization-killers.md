@@ -83,7 +83,15 @@ $ node --trace_opt --trace_deopt --allow-natives-syntax test.js
 Function is not optimized
 ```
 
-To see it's working, comment out the `with` statement and re-run.
+To see it's working, comment out the `with` statement and re-run:
+
+```bash
+$ node --trace_opt --trace_deopt --allow-natives-syntax test.js
+[optimizing 000003FFCBF74231 <JS Function containsWith (SharedFunctionInfo 00000000FE1389E1)> - took 0.345, 0.042, 0.010 ms]
+Function is optimized
+```
+
+It is important to use the tooling to verify that the workarounds are working and necessary.
 
 ##2\. Unsupported syntax
 
