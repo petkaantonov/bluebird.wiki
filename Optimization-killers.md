@@ -36,13 +36,13 @@ This guide will cover most patterns that cause the containing function go to "de
 
 ##Topics
 
-- Tooling
-- Unsupported syntax
-- Managing `arguments`
-- Switch-case
-- For-in
+1. Tooling
+2. Unsupported syntax
+3. Managing `arguments`
+4. Switch-case
+5. For-in
 
-##Tooling
+##1\. Tooling
 
 You should be able to use node.js with some V8 flags to verify how patterns affect optimization. Generally you will make a function that contains the pattern, call it with all possible types to feed in the types and then call internal V8 functions to optimize and inspect it:
 
@@ -85,7 +85,7 @@ Function is not optimized
 
 To see it's working, comment out the `with` statement and re-run.
 
-##Unsupported syntax
+##2\. Unsupported syntax
 
 Some constructs are flat out not supported in the optimizing compiler and using such syntax will make the containing function unoptimizable.
 
@@ -170,11 +170,11 @@ else {
 
 
 
-##Managing `arguments`
+##3\. Managing `arguments`
 
 There are numerous ways to use `arguments` in a way that causes the function to be unoptimizable. One must be extremely careful when using `arguments`.
 
-1. Reassigning a defined parameter while also mentioning `arguments` in the body. Typical example:
+**3\.1\. Reassigning a defined parameter while also mentioning `arguments` in the body. Typical example:**
 
 ```js
 function defaultArgsReassign(a, b) {
@@ -202,7 +202,7 @@ function reAssignParam(a, b_) {
 
 If it's likely that the function will later introduce `arguments` then maintenance could easily forget to leave the re-assignent there though.
 
-2. Leaking arguments:
+**3\.2\. Leaking arguments:**
 
 ```js
 function leaksArguments1() {
@@ -244,7 +244,7 @@ function doesntLeakArguments() {
 
 It takes a lot of code and is annoying so it might be worth to analyze if it's really worth it. Then again optimizing always takes a lot of code when more code means more explicitly nailed down semantics.
 
-3. Assignment to arguments:
+**3\.3\. Assignment to arguments:**
 
 This is actually possible:
 
@@ -267,13 +267,13 @@ Only use
 
 And note that the FUD about mentioning `arguments` causing an allocation of the arguments object is untrue when you use the it in the mentioned safe ways.
 
-##Switch-case
+##4\. Switch-case
 
 Mentioning a switch-case statement in a function is an easy way to prevent optimizations if you are not aware of it.
 
 Function will not be optimized if it contains a switch statement that has:
 
-1. Non-literal or non-string/integer case clauses:
+**4\.1\. Non-literal or non-string/integer case clauses:**
 
 ```js
 var color = {
@@ -305,7 +305,7 @@ function literalSwitchCase(c) {
 
 The function becomes optimizable again and you get maintainability benefit of not having to use magic numbers in your source code.
 
-2. Integer or string literals, but mixed
+**4\.2\. Integer or string literals, but mixed**
 
 ```js
 function literalsButMixed(c) {
@@ -319,7 +319,7 @@ function literalsButMixed(c) {
 
 **Workaround**: Either all cases are integers or all cases are strings.
 
-3. Proper literals but input is not always an integer
+**4\.3\. Proper literals but input is not always an integer**
 
 ```js
 function literalsButMixed(c) {
@@ -332,7 +332,7 @@ function literalsButMixed(c) {
 literalsButMixed(1.5);
 ```
 
-4. More than 128 case clauses:
+**4\.4\. More than 128 case clauses:**
 
 ```js
 function over128Cases(c) {
@@ -349,11 +349,11 @@ function over128Cases(c) {
 
 So with switch-case, either use all integer **literals** or all string **literals** and keep the count below 128. Otherwise use array of functions or `if-else`s
 
-##For-in
+##5\. For-in
 
 For-in statements can prevent the entire function from being optimized in a few cases.
 
-1. The key is not a local variable:
+**5\.1\. The key is not a local variable**:
 
 ```js
 function nonLocalKey1() {
@@ -375,7 +375,7 @@ function nonLocalKey2() {
 
 So the key cannot be from upper scope and neither can it be referenced from lower scope. It must be a pure local variable.
 
-2. The object being iterated is not in "fast mode"
+**5\.2\. The object being iterated is not in "fast mode"**
 
 ```js
 function hashTableIteration() {
