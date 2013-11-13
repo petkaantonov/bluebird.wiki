@@ -36,11 +36,11 @@ This guide will cover most patterns that cause the containing function go to "de
 
 ##Topics
 
-1. Tooling
-2. Unsupported syntax
-3. Managing `arguments`
-4. Switch-case
-5. For-in
+1. [Tooling](#1-tooling)
+2. [Unsupported syntax](#2-unsupported-syntax)
+3. [Managing `arguments`](#3-managing-arguments)
+4. [Switch-case](#4-switch-case)
+5. [For-in](#5-for-in)
 
 ##1\. Tooling
 
