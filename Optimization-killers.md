@@ -191,6 +191,17 @@ function reAssignParam(a, b_) {
     if (arguments.length < 2) b = 5;
 }
 ```
+
+If this was the only use case for `arguments` in the function, it can often be replaced with a `undefined` check:
+
+```js
+function reAssignParam(a, b_) {
+    if (b === void 0) b = 5;
+}
+```
+
+If it's likely that the function will later introduce `arguments` then maintenance could easily forget to leave the re-assignent there though.
+
 2. Leaking arguments:
 
 ```js
