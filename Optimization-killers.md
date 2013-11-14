@@ -102,7 +102,7 @@ It is **important to note** that even if the construct is unreachable or not run
 For example this does not help:
 
 ```js
-if(DEVELOPMENT) {
+if (DEVELOPMENT) {
     debugger;
 }
 ```
@@ -161,7 +161,7 @@ function tryCatch(fn, ctx, args) {
         return fn.apply(ctx, args);
     }
     catch(e) {
-        errorObject.e = e;
+        errorObject.value = e;
         return errorObject;
     }
 }
@@ -169,7 +169,7 @@ function tryCatch(fn, ctx, args) {
 var result = tryCatch(mightThrow, void 0, [1,2,3]);
 //Unambiguously tells whether the call threw
 if(result === errorObject) {
-    var error = errorObject.e;
+    var error = errorObject.value;
 }
 else {
     //result is the returned value
@@ -203,7 +203,7 @@ function reAssignParam(a, b_) {
 If this was the only use case for `arguments` in the function, it can often be replaced with a `undefined` check:
 
 ```js
-function reAssignParam(a, b_) {
+function reAssignParam(a, b) {
     if (b === void 0) b = 5;
 }
 ```
@@ -251,6 +251,24 @@ function doesntLeakArguments() {
 ```
 
 It takes a lot of code and is annoying so it might be worth to analyze if it's really worth it. Then again optimizing always takes a lot of code when more code means more explicitly nailed down semantics.
+
+However, if you have a build-step, this can also be achieved with a macro that doesn't necessitate the use of source maps and lets the source code stay valid javascript:
+
+```js
+function doesntLeakArguments() {
+    INLINE_SLICE(args, arguments);
+    return args;
+}
+```
+
+The above technique is used in bluebird and the result is expanded into this in the build step:
+
+```js
+function doesntLeakArguments() {
+    var $_len = arguments.length;var args = new Array($_len); for(var $_i = 0; $_i < $_len; ++$_i) {args[$_i] = arguments[$_i];}
+    return args;
+}
+```
 
 **3\.3\. Assignment to arguments:**
 
