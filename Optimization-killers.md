@@ -150,6 +150,8 @@ function containsObjectLiteralWithSetter() {
 }
 ```
 
+Direct `eval` and `with` deserve a special mention here because they cause everything in their path to be dynamically scoped, thus possibly corrupting many other functions too as it became impossible to lexically tell to what variables are bound to.
+
 **Workarounds**
 
 Some of these statements cannot be avoided in production code such as `try-finally` and `try-catch`. To use such statements with minimal impact, they must be isolated to a minimal function so that the main code is not affected:
