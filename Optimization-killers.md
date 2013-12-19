@@ -120,7 +120,7 @@ Not optimizable:
 - Functions that contain a debugger statement
 - Functions that contain a compound `let` assignment
 - Functions that contain a compound `const` assignment
-- Functions that contain object literals that contain `__proto__`, `get` or `set`.
+- Functions that contain object literals that contain `__proto__`, or `get` or `set` declarations.
 
 Just to be clear on the last point: the entire containing function is unavailable for optimization, when you do any of this:
 
