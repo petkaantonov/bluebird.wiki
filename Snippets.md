@@ -33,7 +33,7 @@ readDir("./mydir").then(function(v){
 });
 ```
 
-With the directory structue:
+With the directory structure:
 
     /mydir
         file1.txt
