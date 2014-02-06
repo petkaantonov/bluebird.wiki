@@ -1,4 +1,4 @@
-Error: the promise constructor requires a resolver function
+**Error**: the promise constructor requires a resolver function
 
 You got this error because you used `new Promise()` or `new Promise(something)` without passing a function as the parameter. 
 
