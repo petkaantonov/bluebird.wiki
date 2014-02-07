@@ -12,7 +12,7 @@ This can happen when you tried to do something like:
 
 You can correct this by doing:
 
-    return Promise(function(resolve,reject){
+    return new Promise(function(resolve,reject){
            //...
     })
 Please consider reading [more about promisification](https://github.com/petkaantonov/bluebird/blob/master/API.md#core) and also consider checking out [automatic promisification](https://github.com/petkaantonov/bluebird/blob/master/API.md#promisification) as well as [`Promise.method`](https://github.com/petkaantonov/bluebird/blob/master/API.md#promisemethodfunction-fn---function)
