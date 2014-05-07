@@ -333,7 +333,7 @@ function literalSwitchCase(c) {
 
 The function becomes optimizable again and you get maintainability benefit of not having to use magic numbers in your source code.
 
-**4\.2\. Integer or string literals, but mixed**
+**4\.2\. Integer or string literals, but not mixed**
 
 ```js
 function literalsButMixed(c) {
