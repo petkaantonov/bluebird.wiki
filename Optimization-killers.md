@@ -109,7 +109,7 @@ if (DEVELOPMENT) {
 
 The above will punish the entire containing function even if the debugger statement is never reached.
 
-Not optimizable:
+Currently not optimizable:
 
 - Generator functions
 - Functions that call literally `eval()`
