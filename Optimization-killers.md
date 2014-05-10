@@ -121,9 +121,9 @@ Currently not optimizable:
 
 Likely never optimizable:
 
-- Functions that contain a debugger statement
+- Functions that contain a `debugger` statement
 - Functions that call literally `eval()`
-- Functions that contain a with statement
+- Functions that contain a `with` statement
 
 Just to be clear on the last point: the entire containing function is unavailable for optimization, when you do any of this:
 
