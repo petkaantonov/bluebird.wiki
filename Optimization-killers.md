@@ -112,15 +112,18 @@ The above will punish the entire containing function even if the debugger statem
 Currently not optimizable:
 
 - Generator functions
-- Functions that call literally `eval()`
-- Functions that contain a with statement
 - Functions that contain a for-of statement
 - Functions that contain a try-catch statement
 - Functions that contain a try-finally statement
-- Functions that contain a debugger statement
 - Functions that contain a compound `let` assignment
 - Functions that contain a compound `const` assignment
 - Functions that contain object literals that contain `__proto__`, or `get` or `set` declarations.
+
+Likely never optimizable:
+
+- Functions that contain a debugger statement
+- Functions that call literally `eval()`
+- Functions that contain a with statement
 
 Just to be clear on the last point: the entire containing function is unavailable for optimization, when you do any of this:
 
