@@ -384,6 +384,8 @@ So with switch-case, either use all integer **literals** or all string **literal
 
 For-in statements can prevent the entire function from being optimized in a few cases.
 
+All of these give the reason "ForIn is not fast case" or similar.
+
 **5\.1\. The key is not a local variable**:
 
 ```js
@@ -406,7 +408,9 @@ function nonLocalKey2() {
 
 So the key cannot be from upper scope and neither can it be referenced from lower scope. It must be a pure local variable.
 
-**5\.2\. The object being iterated is not in "fast mode"**
+**5\.2\. The object being iterated is not a "simple enumerable"**
+
+**5\.2\.1\. Objects that are in "hash table mode" (aka "normalized objects", "dictionary mode" - objects who have a hash table as a backing data structure) are not simple enumerables**
 
 ```js
 function hashTableIteration() {
@@ -414,10 +418,44 @@ function hashTableIteration() {
     for(var key in hashTable);
 }
 ```
-
-If you pass a "slow mode" object to `for-in` it will punish the entire containing function. Slow mode objects are objects that are represented as hash tables.
-
 An object will go into hash table mode for example when you add too many properties dynamically (outside constructor), `delete` properties, use properties that cannot be valid identifiers and so on. In other words, when you use an object as if it was a hash table, it will be turned into a hash table. Passing such an object to `for-in` is a no no. You can tell if an object is in hash table mode by calling `console.log(%HasFastProperties(obj))` when the flag `--allow-natives-syntax` is enabled in Node.JS.
+
+<hr>
+
+**5\.2\.2\. The object has enumerable properties in its prototype chain**
+
+```js
+Object.prototype.fn = function() {};
+```
+
+Doing the above puts an enumerable property into the prototype chain of all objects (except `Object.create(null)` objects). Any function that contains a `for-in` statement is therefore not optimizable (unless if they only iterate over `Object.create(null)` objects).
+
+You can create non-enumerable properties with `Object.defineProperty` (not recommended to call at runtime but fine for defining effectively static things like prototype properties).
+
+<hr>
+
+**5\.2\.3\. The object contains enumerable array indices**
+
+Whether a property is an array index is defined in [the ecmascript specification](http://www.ecma-international.org/ecma-262/5.1/#sec-15.4):
+
+> A property name P (in the form of a String value) is an array index if and only if ToString(ToUint32(P)) is equal to P and ToUint32(P) is not equal to 232−1. A property whose property name is an array index is also called an element
+
+Typically these will be arrays but normal objects can have array indices as well: `normalObj[0] = value;`
+
+```js
+function iteratesOverArray() {
+    var arr = [1, 2, 3];
+    for (var index in arr) {
+
+    }
+}
+```
+
+So not only is iterating over array using `for-in` slower than a for loop, the entire function containing such a for-in statement will not be optimized.
+
+<hr>
+
+If you pass a object to `for-in` that is not a simple enumerable it will punish the entire containing function. 
 
 **Workaround**: Always use `Object.keys` and iterate over the array with for loop. If you truly need all properties from entire prototype chain, make an isolated helper function:
 
