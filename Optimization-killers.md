@@ -300,70 +300,7 @@ And note that the FUD about mentioning `arguments` causing an allocation of the 
 
 ##4\. Switch-case
 
-Mentioning a switch-case statement in a function is an easy way to prevent optimizations if you are not aware of it.
-
-Function will not be optimized if it contains a switch statement that has:
-
-**4\.1\. Non-literal or non-string/integer case clauses:**
-
-```js
-var color = {
-    RED: 1,
-    GREEN: 2,
-    BLUE: 3
-};
-
-function nonLiteralSwitchCase(c) {
-    switch(c) {
-        case color.RED: break;
-        case color.GREEN: break;
-        case color.BLUE: break;
-    }
-}
-```
-
-**Workaround**: use macros in your build-step to convert the case clauses to literals in final source code. If the result of the build step is like:
-
-```js
-function literalSwitchCase(c) {
-    switch(c) {
-        case 1: break;
-        case 2: break;
-        case 3: break;
-    }
-}
-```
-
-The function becomes optimizable again and you get maintainability benefit of not having to use magic numbers in your source code.
-
-**4\.2\. Integer or string literals, but not mixed**
-
-```js
-function literalsButMixed(c) {
-    switch(c) {
-        case 1: break;
-        case "2": break;
-        case "3": break;
-    }
-}
-```
-
-**Workaround**: Either all cases are integers or all cases are strings.
-
-**4\.3\. Proper literals but input is not always an integer**
-
-```js
-function literalsButMixed(c) {
-    switch(c) {
-        case 1: break;
-        case 2: break;
-        case 3: break;
-    }
-}
-literalsButMixed(1.5);
-```
-
-**4\.4\. More than 128 case clauses:**
+A switch-case statement can currently have up to 128 case-clauses, more than that and the function containing the switch statement is not optimizable
 
 ```js
 function over128Cases(c) {
@@ -377,8 +314,7 @@ function over128Cases(c) {
     }
 }
 ```
-
-So with switch-case, either use all integer **literals** or all string **literals** and keep the count below 128. Otherwise use array of functions or `if-else`s
+So keep case clause count of switch cases at or below 128 by using array of functions or if-else.
 
 ##5\. For-in
 
