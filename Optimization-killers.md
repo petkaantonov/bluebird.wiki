@@ -277,7 +277,7 @@ function doesntLeakArguments() {
 
 **3\.3\. Assignment to arguments:**
 
-This is actually possible:
+This is actually possible in sloppy mode:
 
 ```js
 function assignToArguments() {
@@ -286,7 +286,7 @@ function assignToArguments() {
 }
 ```
 
-**Workaround**: there is no need to write such idiotic code.
+**Workaround**: there is no need to write such idiotic code. In strict mode, it throws an exception anyway.
 
 **What is safe `arguments` usage?**
 
