@@ -12,17 +12,9 @@ var Path = require("path");
 function readDir(dirName) {
     return fs.readdirAsync(dirName).map(function (fileName) {
         var path = Path.join(dirName, fileName);
-        //The stat result will not contain the path info
-        //so we need to propagate it manually
-        return Promise.props({
-            path: path,
-            stat: fs.statAsync(path)
+        return fs.statAsync(path).then(function(stat) {
+            return stat.isDirectory() ? readDir(path) : path;
         });
-    }).map(function (file) {
-        if (file.stat.isDirectory()) {
-            return readDir(file.path);
-        }
-        return file.path;
     }).reduce(function (a, b) {
         return a.concat(b);
     }, []);
@@ -52,30 +44,4 @@ The example will print:
     mydir/deeper2/even_deeper/really_deep_file.txt
     mydir/file1.txt
     mydir/file2.txt
-
-**Performance considerations**
-
-There is some redundancy in that 2 function objects are created over and over and are not being used for their identities. We could hoist them out. The optimized code will look like:
-
-```js
-function flatten(a, b) {
-    return a.concat(b);
-}
-
-function directoryOrFile(pathAndStat) {
-    if (pathAndStat[1].isDirectory()) {
-        return readDir(pathAndStat[0]);
-    }
-    return pathAndStat[0];
-}
-
-function readDir(dirName) {
-    return fs.readdirAsync(dirName).map(function (item) {
-        var path = Path.join(dirName, item);
-        //The stat result will not contain the path info
-        //so we need to propagate it manually
-        return Promise.join(path, fs.statAsync(path));
-    }).map(directoryOrFile).reduce(flatten, []);
-}
-```
 
