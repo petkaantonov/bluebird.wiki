@@ -374,7 +374,7 @@ You can create non-enumerable properties with `Object.defineProperty` (not recom
 
 Whether a property is an array index is defined in [the ecmascript specification](http://www.ecma-international.org/ecma-262/5.1/#sec-15.4):
 
-> A property name P (in the form of a String value) is an array index if and only if ToString(ToUint32(P)) is equal to P and ToUint32(P) is not equal to 232−1. A property whose property name is an array index is also called an element
+> A property name P (in the form of a String value) is an array index if and only if ToString(ToUint32(P)) is equal to P and ToUint32(P) is not equal to 2<sup>32</sup>−1. A property whose property name is an array index is also called an element
 
 Typically these will be arrays but normal objects can have array indices as well: `normalObj[0] = value;`
 
