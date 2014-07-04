@@ -187,7 +187,7 @@ else {
 
 There are numerous ways to use `arguments` in a way that causes the function to be unoptimizable. One must be extremely careful when using `arguments`.
 
-**3\.1\. Reassigning a defined parameter while also mentioning `arguments` in the body. Typical example:**
+####3\.1\. Reassigning a defined parameter while also mentioning `arguments` in the body. Typical example:
 
 ```js
 function defaultArgsReassign(a, b) {
@@ -215,7 +215,7 @@ function reAssignParam(a, b) {
 
 If it's likely that the function will later introduce `arguments` then maintenance could easily forget to leave the re-assignent there though.
 
-**3\.2\. Leaking arguments:**
+####3\.2\. Leaking arguments:
 
 ```js
 function leaksArguments1() {
@@ -275,7 +275,7 @@ function doesntLeakArguments() {
 }
 ```
 
-**3\.3\. Assignment to arguments:**
+####3\.3\. Assignment to arguments:
 
 This is actually possible in sloppy mode:
 
@@ -288,7 +288,7 @@ function assignToArguments() {
 
 **Workaround**: there is no need to write such idiotic code. In strict mode, it throws an exception anyway.
 
-**What is safe `arguments` usage?**
+####What is safe `arguments` usage?
 
 Only use
 
@@ -322,7 +322,7 @@ For-in statements can prevent the entire function from being optimized in a few 
 
 All of these give the reason "ForIn is not fast case" or similar.
 
-**5\.1\. The key is not a local variable**:
+####5\.1\. The key is not a local variable:
 
 ```js
 function nonLocalKey1() {
@@ -344,9 +344,9 @@ function nonLocalKey2() {
 
 So the key cannot be from upper scope and neither can it be referenced from lower scope. It must be a pure local variable.
 
-**5\.2\. The object being iterated is not a "simple enumerable"**
+####5\.2\. The object being iterated is not a "simple enumerable"
 
-**5\.2\.1\. Objects that are in "hash table mode" (aka "normalized objects", "dictionary mode" - objects who have a hash table as a backing data structure) are not simple enumerables**
+#####5\.2\.1\. Objects that are in "hash table mode" (aka "normalized objects", "dictionary mode" - objects who have a hash table as a backing data structure) are not simple enumerables**
 
 ```js
 function hashTableIteration() {
@@ -358,7 +358,7 @@ An object will go into hash table mode for example when you add too many propert
 
 <hr>
 
-**5\.2\.2\. The object has enumerable properties in its prototype chain**
+#####5\.2\.2\. The object has enumerable properties in its prototype chain**
 
 ```js
 Object.prototype.fn = function() {};
@@ -370,7 +370,7 @@ You can create non-enumerable properties with `Object.defineProperty` (not recom
 
 <hr>
 
-**5\.2\.3\. The object contains enumerable array indices**
+#####5\.2\.3\. The object contains enumerable array indices**
 
 Whether a property is an array index is defined in [the ecmascript specification](http://www.ecma-international.org/ecma-262/5.1/#sec-15.4):
 
