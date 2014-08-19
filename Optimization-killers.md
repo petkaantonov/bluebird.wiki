@@ -293,7 +293,7 @@ function assignToArguments() {
 Only use
 
 - `arguments.length`
-- `arguments[i]` **where `i` is always a valid integer index into the arguments**
+- `arguments[i]` **where `i` is always a valid integer index into the arguments, and can not out of bound**
 - Never use `arguments` directly without `.length` or `[i]` (STRICTLY `x.apply(y, arguments)` is ok, nothing else is, e.g. `.slice`. `Function#apply` is special)
 
 And note that the FUD about mentioning `arguments` causing an allocation of the arguments object is untrue when you use the it in the mentioned safe ways.
