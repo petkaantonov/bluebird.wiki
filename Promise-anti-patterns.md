@@ -19,7 +19,7 @@ myApp.factory('Configurations', function (Restangular, MotorRestangular, $q) {
         var deferred = $q.defer();
 
         MotorRestangular.all('Motors').getList().then(function (Motors) {
-            //Group by Cofig
+            //Group by Config
             var g = _.groupBy(Motors, 'configuration');
             //Map values
             var mapped = _.map(g, function (m) {
