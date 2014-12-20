@@ -16,7 +16,6 @@
  - [Error: A value was yielded that could not be treated as a promise](https://github.com/petkaantonov/bluebird/wiki/Error:-A-value-was-yielded-that-could-not-be-treated-as-a-promise)
  - [Error: cannot await properties of a non object](https://github.com/petkaantonov/bluebird/wiki/Error:-cannot-await-properties-of-a-non-object)
  - [Error: cannot enable long stack traces after promises have been created](https://github.com/petkaantonov/bluebird/wiki/Error:-cannot-enable-long-stack-traces-after-promises-have-been-created)
- - [Error: cannot get (fulfillment value or rejection reason) of a non (fulfilled or rejected) promise](https://github.com/petkaantonov/bluebird/wiki/Error:-cannot-get-(fulfillment-value-or-rejection-reason)-of-a-non-(fulfilled-or-rejected)-promise)
  - [Error: Cannot promisify an API that has normal methods](https://github.com/petkaantonov/bluebird/wiki/Error:-Cannot-promisify-an-API-that-has-normal-methods)
  - [Error: Catch filter must inherit from Error or be a simple predicate function](https://github.com/petkaantonov/bluebird/wiki/Error:-Catch-filter-must-inherit-from-Error-or-be-a-simple-predicate-function)
 
