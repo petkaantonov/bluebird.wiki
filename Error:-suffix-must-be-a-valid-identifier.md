@@ -12,4 +12,4 @@ This might happen when doing something like:
 
     myCallBackAPI("param", d.resolve);
 
-In which case consider using the promise constructor that doesn't have this problem, using `Function.prototype.bind` or using automatic promisification if applicable.
+In which case consider using [the promise constructor](https://github.com/petkaantonov/bluebird/blob/master/API.md#new-promisefunctionfunction-resolve-function-reject-resolver---promise) that doesn't have this problem, using `Function.prototype.bind` or using automatic promisification if applicable.
