@@ -18,6 +18,7 @@
  - [Error: cannot enable long stack traces after promises have been created](https://github.com/petkaantonov/bluebird/wiki/Error:-cannot-enable-long-stack-traces-after-promises-have-been-created)
  - [Error: Cannot promisify an API that has normal methods](https://github.com/petkaantonov/bluebird/wiki/Error:-Cannot-promisify-an-API-that-has-normal-methods)
  - [Error: Catch filter must inherit from Error or be a simple predicate function](https://github.com/petkaantonov/bluebird/wiki/Error:-Catch-filter-must-inherit-from-Error-or-be-a-simple-predicate-function)
+ - [Error: No async scheduler available](https://github.com/petkaantonov/bluebird/wiki/Error:-No-async-scheduler-available)
 
 Script to extract links from the right sidebar
 
