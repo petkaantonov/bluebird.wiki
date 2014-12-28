@@ -12,4 +12,4 @@ Promise.resolve(5).map(returnThree).then(function(val){
 });
 ```
 
-The `map` operation is expecting an array here (or a promise on one) and instead gets a single element.
+The `map` operation is expecting an array here (or a promise on one) and instead gets the number `5`.
