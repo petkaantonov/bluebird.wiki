@@ -1,6 +1,8 @@
 **Error:** cannot await properties of a non-object.
 
-The `.props` method expects to receive an objectFor example:
+The `.props` method expects to receive an object.
+
+For example:
 
 ```js
 Promise.props({
