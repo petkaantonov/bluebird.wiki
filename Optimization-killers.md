@@ -67,6 +67,8 @@ function printStatus(fn) {
 
 //Fill type-info
 containsWith();
+// 2 calls are needed to go from uninitialized -> pre-monomorphic -> monomorphic
+containsWith();
 
 %OptimizeFunctionOnNextCall(containsWith);
 //The next call
