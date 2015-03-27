@@ -1,6 +1,6 @@
 **Error:** Promise.promisify for promisifying entire objects is deprecated. Use `Promise.promisifyAll` instead.
 
-You got this this error because you've used `Promise.promisify` on an object, for example:
+You got this error because you've used `Promise.promisify` on an object, for example:
 
 ```js
 var fs = Promise.promisify(require("fs"));
