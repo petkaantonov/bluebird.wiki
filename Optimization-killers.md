@@ -189,7 +189,7 @@ else {
 
 There are numerous ways to use `arguments` in a way that causes the function to be unoptimizable. One must be extremely careful when using `arguments`.
 
-####3\.1\. Reassigning a defined parameter while also mentioning `arguments` in the body. Typical example:
+####3\.1\. Reassigning a defined parameter while also mentioning `arguments` in the body (in sloppy mode only). Typical example:
 
 ```js
 function defaultArgsReassign(a, b) {
@@ -216,6 +216,8 @@ function reAssignParam(a, b) {
 ```
 
 If it's likely that the function will later introduce `arguments` then maintenance could easily forget to leave the re-assignent there though.
+
+**Workaround 2**: enable strict mode (`'use strict'`) per-file or per-function.
 
 ####3\.2\. Leaking arguments:
 
