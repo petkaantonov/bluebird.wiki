@@ -34,6 +34,7 @@ With the directory structure:
             depths.txt
         /deeper2
             /even_deeper
+                really_deep_file.txt
             deep_file.txt
 
 The example will print:
