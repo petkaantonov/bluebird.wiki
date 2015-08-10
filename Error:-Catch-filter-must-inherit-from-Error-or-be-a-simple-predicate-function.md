@@ -12,6 +12,6 @@ This is to enable better stack trace support and to have more consistent and log
 Alternatively, if you provide it a predicate be sure it's a simple function:
 
     }).catch(function(e){ return false; }, function(e) { // this catches nothing
-    }).catch(function(e){ return e.someProp = 5; }, function(e) { // this is fine
+    }).catch(function(e){ return e.someProp == 5; }, function(e) { // this is fine
 
 Please [see the API docs](https://github.com/petkaantonov/bluebird/blob/master/API.md#catchfunction-errorclassfunction-predicate-function-handler---promise) on how to use predicate catches.
