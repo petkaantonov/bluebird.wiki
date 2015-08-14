@@ -85,7 +85,7 @@ function applicationFunction(arg1) {
         if (err) {
             deferred.reject(err);
         } else {
-            deferred.fulfill(value);
+            deferred.resolve(value);
         }
     });
     return deferred.promise;
@@ -112,7 +112,7 @@ You might have to use a deferred object when wrapping a callback API that doesn'
 function delay(ms) {
     var deferred = Promise.pending();
     setTimeout(function(){
-        deferred.fulfill();
+        deferred.resolve();
     }, ms);
     return deferred.promise;
 }
