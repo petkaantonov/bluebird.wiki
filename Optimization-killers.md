@@ -229,8 +229,6 @@ function leaksArguments1() {
 
 ```js
 function leaksArguments2() {
-    // is it still valid? what about this: https://github.com/v8/v8-git-mirror/blob/master/src/builtins.cc#L485-L490 
-    // does it change anything?
     var args = [].slice.call(arguments);
 }
 ```
