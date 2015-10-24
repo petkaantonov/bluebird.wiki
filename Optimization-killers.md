@@ -300,7 +300,7 @@ Only use
 - `arguments[i]` **where `i` is always a valid integer index into the arguments, and can not be out of bound**
 - Never use `arguments` directly without `.length` or `[i]`
 - STRICTLY `fn.apply(y, arguments)` is ok, nothing else is, e.g. `.slice`. `Function#apply` is special.
-- Be aware that adding properties to functions (e.g. fn.$inject =...) and bound functions (i.e. the result of fn#bind) generate a hidden classes and, therefore, are not safe when using `#apply`.
+- Be aware that adding properties to functions (e.g. fn.$inject =...) and bound functions (i.e. the result of `Function#bind`) generate hidden classes and, therefore, are not safe when using `#apply`.
 
 And note that the FUD about mentioning `arguments` causing an allocation of the arguments object is untrue when you use it in the mentioned safe ways.
 
