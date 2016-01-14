@@ -1,6 +1,6 @@
 **Error:** cannot enable long stack traces after promises have been created.
 
-You are getting this method because you are calling `Promise.longStackTraces` after a promise has been created.
+You are getting this error because you are calling `Promise.longStackTraces` after a promise has been created.
 
 When using `longStackTraces` the first line in your code after requiring Bluebird should be:
 
