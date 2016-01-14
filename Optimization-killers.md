@@ -308,7 +308,7 @@ And note that the FUD about mentioning `arguments` causing an allocation of the 
 
 ##4\. Switch-case
 
-A switch-case statement can currently have up to 128 case-clauses, more than that and the function containing the switch statement is not optimizable
+Previously, a switch-case statement could only have up to 128 case-clauses, more than that and the function containing the switch statement was not optimizable
 
 ```js
 function over128Cases(c) {
@@ -322,7 +322,9 @@ function over128Cases(c) {
     }
 }
 ```
-So keep case clause count of switch cases at or below 128 by using array of functions or if-else.
+You had to keep case clause count of switch cases at or below 128 by using array of functions or if-else.
+
+This limit has since been lifted, see [this comment](https://bugs.chromium.org/p/v8/issues/detail?id=2275#c9).
 
 ##5\. For-in
 
