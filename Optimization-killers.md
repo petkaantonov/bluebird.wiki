@@ -4,6 +4,8 @@
 
 This document will contain advice to avoid writing code that will perform significantly worse than expected. Specifically those patterns that cause V8 (relevant to Node.JS, Opera, Chromium...) to refuse to optimize the affected function.
 
+vhf is also working on a similar project that tries to list every killers in V8 Crankshaft Engine: [V8 Bailout Reasons](https://github.com/vhf/v8-bailout-reasons).
+
 ###Some V8 background
 
 In V8 there is no interpreter but there are 2 different compilers: generic and optimizing. That means your Javascript is always compiled and run directly as native code. That means it's fast, right? Wrong. Code being compiled to native code by itself isn't hugely significant for performance. It just removes interpreter
