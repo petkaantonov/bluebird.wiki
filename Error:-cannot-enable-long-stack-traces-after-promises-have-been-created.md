@@ -6,7 +6,7 @@ When using `longStackTraces` the first line in your code after requiring Bluebir
 
     Promise.longStackTraces()
 
-See [the API page about `longStackTraces`](https://github.com/petkaantonov/bluebird/blob/master/API.md#promiselongstacktraces---void)
+See [the API page about `longStackTraces`](http://bluebirdjs.com/docs/api/promise.longstacktraces.html)
 
 
 Info: Since `longStackTraces` has a performance penalty, in order to prevent that penalty in normal code Bluebird either captures longStackTraces or doesn't, otherwise we'd have to constantly 'check'.
