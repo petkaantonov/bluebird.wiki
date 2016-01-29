@@ -278,7 +278,11 @@ The above technique is used in bluebird and the result is expanded into this in 
 
 ```js
 function doesntLeakArguments() {
-    var $_len = arguments.length;var args = new Array($_len); for(var $_i = 0; $_i < $_len; ++$_i) {args[$_i] = arguments[$_i];}
+    var $_len = arguments.length;
+    var args = new Array($_len); 
+    for(var $_i = 0; $_i < $_len; ++$_i) {
+        args[$_i] = arguments[$_i];
+    }
     return args;
 }
 ```
