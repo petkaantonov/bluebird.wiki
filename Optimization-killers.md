@@ -261,6 +261,13 @@ function doesntLeakArguments() {
     }
     return args;
 }
+
+function anotherNotLeakingExample() {
+    var i = arguments.length;
+    var args = [];
+    while (i--) args[i] = arguments[i];
+    return args
+}
 ```
 
 It takes a lot of code and is annoying so it might be worth to analyze if it's really worth it. Then again optimizing always takes a lot of code when more code means more explicitly nailed down semantics.
