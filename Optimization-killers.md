@@ -52,7 +52,7 @@ test.js:
 
 ```js
 //Function that contains the pattern to be inspected (using with statement)
-function containsWith() {
+function exampleFunction() {
     return 3;
     with({}) {}
 }
@@ -70,16 +70,16 @@ function printStatus(fn) {
 }
 
 //Fill type-info
-containsWith();
+exampleFunction();
 // 2 calls are needed to go from uninitialized -> pre-monomorphic -> monomorphic
-containsWith();
+exampleFunction();
 
-%OptimizeFunctionOnNextCall(containsWith);
+%OptimizeFunctionOnNextCall(exampleFunction);
 //The next call
-containsWith();
+exampleFunction();
 
 //Check
-printStatus(containsWith);
+printStatus(exampleFunction);
 ```
 
 Running it:
@@ -93,7 +93,7 @@ To see it's working, comment out the `with` statement and re-run:
 
 ```bash
 $ node --trace_opt --trace_deopt --allow-natives-syntax test.js
-[optimizing 000003FFCBF74231 <JS Function containsWith (SharedFunctionInfo 00000000FE1389E1)> - took 0.345, 0.042, 0.010 ms]
+[optimizing 000003FFCBF74231 <JS Function exampleFunction (SharedFunctionInfo 00000000FE1389E1)> - took 0.345, 0.042, 0.010 ms]
 Function is optimized
 ```
 
