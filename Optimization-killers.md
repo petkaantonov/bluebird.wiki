@@ -51,10 +51,10 @@ You should be able to use node.js with some V8 flags to verify how patterns affe
 test.js:
 
 ```js
-//Function that contains the pattern to be inspected (using with statement)
+//Function that contains the pattern to be inspected (using an `eval` statement)
 function exampleFunction() {
     return 3;
-    with({}) {}
+    eval('');
 }
 
 function printStatus(fn) {
@@ -89,7 +89,7 @@ $ node --trace_opt --trace_deopt --allow-natives-syntax test.js
 Function is not optimized
 ```
 
-To see it's working, comment out the `with` statement and re-run:
+To see it's working, comment out the `eval` statement and re-run:
 
 ```bash
 $ node --trace_opt --trace_deopt --allow-natives-syntax test.js
