@@ -86,7 +86,10 @@ Running it:
 
 ```
 $ node --trace_opt --trace_deopt --allow-natives-syntax test.js
-Function is not optimized
+v0.12.7 - Function is not optimized
+v4.0.0 - Function is optimized by TurboFan 
+
+https://codereview.chromium.org/1962103003
 ```
 
 To see it's working, comment out the `eval` statement and re-run:
