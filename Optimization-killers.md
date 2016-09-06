@@ -124,7 +124,7 @@ Currently not optimizable:
 - Functions that contain a for-of statement
 - Functions that contain a try-catch statement
 - Functions that contain a try-finally statement
-- Functions that contain a compound `let` assignment
+- Functions that contain a [compound `let` assignment](http://stackoverflow.com/q/34595356/504611)
 - Functions that contain a compound `const` assignment
 - Functions that contain object literals that contain `__proto__`, or `get` or `set` declarations.
 
