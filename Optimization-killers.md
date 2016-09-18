@@ -39,10 +39,11 @@ This guide will cover most patterns that cause the containing function go to "de
 ##Topics
 
 1. [Tooling](#1-tooling)
-2. [Unsupported syntax](#2-unsupported-syntax)
-3. [Managing `arguments`](#3-managing-arguments)
-4. [Switch-case](#4-switch-case)
-5. [For-in](#5-for-in)
+1. [Unsupported syntax](#2-unsupported-syntax)
+1. [Managing `arguments`](#3-managing-arguments)
+1. [Switch-case](#4-switch-case)
+1. [For-in](#5-for-in)
+1. [Infinite loops with deep logic exit conditions or unclear exit conditions](#6-infinite-loops-with-deep-logic-exit-conditions-or-unclear-exit-conditions)
 
 ##1\. Tooling
 
