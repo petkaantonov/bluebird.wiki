@@ -123,8 +123,8 @@ Currently not optimizable:
 
 - Generator functions
 - Functions that contain a for-of statement
-- ~~Functions that contain a try-catch statement~~ (Optimized in V8/Turbofan commit 9aac80f)
-- ~~Functions that contain a try-finally statement~~ (Optimized in V8/Turbofan commit 9aac80f)
+- ~~Functions that contain a try-catch statement~~ (Optimized in V8/Turbofan commit [9aac80f](https://github.com/v8/v8/commit/9aac80f400b174f259a06044e0cf22fe9e2f6af3))
+- ~~Functions that contain a try-finally statement~~ (Optimized in V8/Turbofan commit [9aac80f](https://github.com/v8/v8/commit/9aac80f400b174f259a06044e0cf22fe9e2f6af3))
 - ~~Functions that contain a [compound `let` assignment](http://stackoverflow.com/q/34595356/504611)~~ (Optimized as of Chrome 56 / V8 5.6!)
 - ~~Functions that contain a compound `const` assignment~~ (Optimized as of Chrome 56 / V8 5.6!)
 - Functions that contain object literals that contain `__proto__`, or `get` or `set` declarations.
