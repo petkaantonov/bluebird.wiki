@@ -1,12 +1,12 @@
-#Optimization killers
+# Optimization killers
 
-##Introduction
+## Introduction
 
 This document will contain advice to avoid writing code that will perform significantly worse than expected. Specifically those patterns that cause V8 (relevant to Node.JS, Opera, Chromium...) to refuse to optimize the affected function.
 
 vhf is also working on a similar project that tries to list every killers in V8 Crankshaft Engine: [V8 Bailout Reasons](https://github.com/vhf/v8-bailout-reasons).
 
-###Some V8 background
+### Some V8 background
 
 In V8 there is no interpreter but there are 2 different compilers: generic and optimizing. That means your JavaScript is always compiled and run directly as native code. That means it's fast, right? Wrong. Code being compiled to native code by itself isn't hugely significant for performance. It just removes interpreter
 overhead but the code will still be slow if not optimized.
@@ -36,7 +36,7 @@ It is important to note that patterns that cause optimization bailouts affect th
 This guide will cover most patterns that cause the containing function go to "deoptimization hell". They will be subject to change and suggested work-arounds may become unnecessary when the optimizing compiler is updated to recognize more and more patterns.
 
 
-##Topics
+## Topics
 
 1. [Tooling](#1-tooling)
 1. [Unsupported syntax](#2-unsupported-syntax)
@@ -45,7 +45,7 @@ This guide will cover most patterns that cause the containing function go to "de
 1. [For-in](#5-for-in)
 1. [Infinite loops with deep logic exit conditions or unclear exit conditions](#6-infinite-loops-with-deep-logic-exit-conditions-or-unclear-exit-conditions)
 
-##1\. Tooling
+## 1. Tooling
 
 You should be able to use node.js with some V8 flags to verify how patterns affect optimization. Generally you will make a function that contains the pattern, call it with all possible types to feed in the types and then call internal V8 functions to optimize and inspect it:
 
@@ -103,7 +103,7 @@ Function is optimized
 
 It is important to use the tooling to verify that the workarounds are working and necessary.
 
-##2\. Unsupported syntax
+## 2. Unsupported syntax
 
 Some constructs are flat out not supported in the optimizing compiler and using such syntax will make the containing function unoptimizable.
 
@@ -193,11 +193,11 @@ else {
 
 
 
-##3\. Managing `arguments`
+## 3. Managing `arguments`
 
 There are numerous ways to use `arguments` in a way that causes the function to be unoptimizable. One must be extremely careful when using `arguments`.
 
-####3\.1\. Reassigning a defined parameter while also mentioning `arguments` in the body (in sloppy mode only). Typical example:
+#### 3.1. Reassigning a defined parameter while also mentioning `arguments` in the body (in sloppy mode only). Typical example:
 
 ```js
 function defaultArgsReassign(a, b) {
@@ -227,7 +227,7 @@ If it's likely that the function will later introduce `arguments` then maintenan
 
 **Workaround 2**: enable strict mode (`'use strict'`) per-file or per-function.
 
-####3\.2\. Leaking arguments:
+#### 3.2. Leaking arguments:
 
 ```js
 function leaksArguments1() {
@@ -298,7 +298,7 @@ function doesntLeakArguments() {
 }
 ```
 
-####3\.3\. Assignment to arguments:
+#### 3.3. Assignment to arguments:
 
 This is actually possible in sloppy mode:
 
@@ -311,7 +311,7 @@ function assignToArguments() {
 
 **Workaround**: there is no need to write such idiotic code. In strict mode, it throws an exception anyway.
 
-####What is safe `arguments` usage?
+#### What is safe `arguments` usage?
 
 Only use
 
@@ -323,7 +323,7 @@ Only use
 
 And note that the FUD about mentioning `arguments` causing an allocation of the arguments object is untrue when you use it in the mentioned safe ways.
 
-##4\. Switch-case
+## 4. Switch-case
 
 Previously, a switch-case statement could only have up to 128 case-clauses, more than that and the function containing the switch statement was not optimizable
 
@@ -343,7 +343,7 @@ You had to keep case clause count of switch cases at or below 128 by using array
 
 This limit has since been lifted, see [this comment](https://bugs.chromium.org/p/v8/issues/detail?id=2275#c9).
 
-##5\. For-in
+## 5. For-in
 
 For-in statements can prevent the entire function from being optimized in a few cases.
 
@@ -371,9 +371,9 @@ function nonLocalKey2() {
 
 So the key cannot be from upper scope and neither can it be referenced from lower scope. It must be a pure local variable.
 
-####5\.2\. The object being iterated is not a "simple enumerable"
+#### 5.2. The object being iterated is not a "simple enumerable"
 
-#####5\.2\.1\. Objects that are in "hash table mode" (aka "normalized objects", "dictionary mode" - objects who have a hash table as a backing data structure) are not simple enumerables**
+##### 5.2.1. Objects that are in "hash table mode" (aka "normalized objects", "dictionary mode" - objects who have a hash table as a backing data structure) are not simple enumerables**
 
 ```js
 function hashTableIteration() {
@@ -385,7 +385,7 @@ An object will go into hash table mode for example when you add too many propert
 
 <hr>
 
-#####5\.2\.2\. The object has enumerable properties in its prototype chain**
+##### 5.2.2. The object has enumerable properties in its prototype chain**
 
 ```js
 Object.prototype.fn = function() {};
@@ -397,7 +397,7 @@ You can create non-enumerable properties with `Object.defineProperty` (not recom
 
 <hr>
 
-#####5\.2\.3\. The object contains enumerable array indices**
+##### 5.2.3. The object contains enumerable array indices**
 
 Whether a property is an array index is defined in [the ecmascript specification](http://www.ecma-international.org/ecma-262/5.1/#sec-15.4):
 
@@ -431,7 +431,7 @@ function inheritedKeys(obj) {
     return ret;
 }
 ```
-##6\. Infinite loops with deep logic exit conditions or unclear exit conditions
+## 6. Infinite loops with deep logic exit conditions or unclear exit conditions
 
 Sometimes you're writing code, you know you need a loop but you don't know what the code inside is going to be like. So you drop a `while (true) {` or `for (;;) {` and later placing a break condition inside the loop and move on, eventually forgetting about it. Refactoring time comes around and the function is slow or you're seeing a deoptimization - this could be a culprit.
 
