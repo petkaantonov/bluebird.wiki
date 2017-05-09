@@ -4,7 +4,7 @@ This page will contain common promise anti-patterns that are exercised in the wi
 - [The deferred anti-pattern](#the-deferred-anti-pattern)
 - [The `.then(success, fail)` anti-pattern](#the-thensuccess-fail-anti-pattern)
 
-##The Deferred anti-pattern
+## The Deferred anti-pattern
 
 This is the most common anti-pattern. It is easy to fall into this when you don't really understand promises and think of them as glorified event emitters or callback utility. Let's recap: promises are about making asynchronous code retain most of the lost properties of synchronous code such as flat indentation and one exception channel.
 
@@ -120,7 +120,7 @@ function delay(ms) {
 
 Such wrappers should be rare, if they're common for the reason that the promise library cannot generically promisify them, you should file an issue.
 
-##The `.then(success, fail)` anti-pattern
+## The `.then(success, fail)` anti-pattern
 
 *Almost* a sure sign of using promises as glorified callbacks. Instead of `doThat(function(err, success))` you do `doThat().then(success, err)` and rationalize to yourself that at least the code is "less coupled" or something.
 
