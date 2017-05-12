@@ -349,7 +349,7 @@ For-in statements can prevent the entire function from being optimized in a few 
 
 All of these give the reason "ForIn is not fast case" or similar.
 
-####5\.1\. The key is not a local variable:
+#### 5\.1\. The key is not a local variable:
 
 ```js
 function nonLocalKey1() {
