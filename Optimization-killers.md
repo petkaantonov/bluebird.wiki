@@ -122,9 +122,9 @@ The above will punish the entire containing function even if the debugger statem
 Currently not optimizable:
 
 - ~~Generator functions~~ (Optimized in [V8 5.7](https://v8project.blogspot.de/2017/02/v8-release-57.html))
-- ~~Functions that contain a for-of statement~~ (Optimized in V8 commit [11e1e20](https://github.com/v8/v8/commit/11e1e20) / V8 5.3 / node 7.x)
+- ~~Functions that contain a for-of statement~~ (Optimized in V8 commit [11e1e20](https://github.com/v8/v8/commit/11e1e20))
 - ~~Functions that contain a try-catch statement~~ (Optimized in V8 commit [9aac80f](https://github.com/v8/v8/commit/9aac80f) / V8 5.3 / node 7.x)
-- ~~Functions that contain a try-finally statement~~ (Optimized in V8 commit [9aac80f](https://github.com/v8/v8/commit/9aac80f))
+- ~~Functions that contain a try-finally statement~~ (Optimized in V8 commit [9aac80f](https://github.com/v8/v8/commit/9aac80f) / V8 5.3 / node 7.x)
 - ~~Functions that contain a [compound `let` assignment](http://stackoverflow.com/q/34595356/504611)~~ (Optimized as of Chrome 56 / V8 5.6!)
 - ~~Functions that contain a compound `const` assignment~~ (Optimized as of Chrome 56 / V8 5.6!)
 - Functions that contain object literals that contain `__proto__`, or `get` or `set` declarations.
