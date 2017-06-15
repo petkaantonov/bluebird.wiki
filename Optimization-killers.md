@@ -47,7 +47,7 @@ This guide will cover most patterns that cause the containing function go to "de
 
 ## 1. Tooling
 
-You should be able to use node.js with some V8 flags to verify how patterns affect optimization. Generally you will make a function that contains the pattern, call it with all possible types to feed in the types and then call internal V8 functions to optimize and inspect it:
+You should be able to use Node.js with some V8 flags to verify how patterns affect optimization. Generally you will make a function that contains the pattern, call it with all possible types to feed in the types and then call internal V8 functions to optimize and inspect it:
 
 test.js:
 
