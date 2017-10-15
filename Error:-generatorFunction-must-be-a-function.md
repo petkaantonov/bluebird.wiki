@@ -23,4 +23,4 @@ Please [refer to the relevant section in the documentation about Generators](htt
 
 **Note**: Bluebird used to eagerly check for generators which caused problems with transpilers. Because of this, you might get an error similar to `TypeError: Cannot read property 'next' of undefined` if you pass a function instead of a generator function to Bluebird. 
 
-`Promise.spawn and `Promise.coroutine` are built to work with generators to form C# like `async/await`
+`Promise.spawn` and `Promise.coroutine` are built to work with generators to form C# like `async/await`
