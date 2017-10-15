@@ -2,7 +2,7 @@
 
 You can get this error for several reasons:
 
-####1. You forgot to use `new` when creating a new promise using `new Promise(resolver)` syntax.
+#### 1. You forgot to use `new` when creating a new promise using `new Promise(resolver)` syntax.
 
 This can happen when you tried to do something like:
 
@@ -17,7 +17,7 @@ You can correct this by doing:
     })
 Please consider reading [more about promisification](https://github.com/petkaantonov/bluebird/blob/master/API.md#core) and also consider checking out [automatic promisification](https://github.com/petkaantonov/bluebird/blob/master/API.md#promisification) as well as [`Promise.method`](https://github.com/petkaantonov/bluebird/blob/master/API.md#promisemethodfunction-fn---function)
 
-####2. You are trying to subclass `Promise` 
+#### 2. You are trying to subclass `Promise` 
 
 Bluebird does not support extending promises this way. Instead, see the [Guide for Library Authors](https://github.com/petkaantonov/bluebird#for-library-authors).
 
