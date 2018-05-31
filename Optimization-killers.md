@@ -1,3 +1,13 @@
+# All this is wrong in TurboFan. (Node 8+)
+
+Please do not take anything written here as performance advice, this is here for historical reasons.
+
+
+
+
+
+
+
 # Optimization killers
 
 ## Introduction
