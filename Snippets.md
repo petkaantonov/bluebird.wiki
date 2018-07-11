@@ -1,6 +1,6 @@
 This page will contain snippets and examples of common tasks done with promises.
 
-###Reading directory and sub-directory contents recursively
+### Reading directory and sub-directory contents recursively
 
 This example will read the input directory for its files and sub-directories recursively and returns a promise that will resolve to an array of all the files found.
 
