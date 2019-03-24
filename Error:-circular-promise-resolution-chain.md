@@ -4,7 +4,7 @@ This usually happens when you have a promise that resolves or rejects with itsel
 
 For example: `var p = Promise.delay(100).then(function(){ return p});` . 
 
-In this case, the promise resolves with itself which was is not intended.
+In this case, the promise resolves with itself which was not intended.
 
 This also happens when implementing live-updating models with a `.then` method that indicates when the model is "ready". A promise is a process, it starts and it ends. 
 
