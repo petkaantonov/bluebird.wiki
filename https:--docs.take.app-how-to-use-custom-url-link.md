@@ -1,0 +1,1 @@
+https://docs.take.app/how-to-use/custom-url-link
